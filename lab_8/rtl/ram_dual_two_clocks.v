@@ -26,8 +26,9 @@ module ram_dual_two_clocks (
     reg b_write = 0;
     reg request_toggle = 0;
     reg acknowledge_toggle = 0;
-    (* ASYNC_REG = "TRUE" *) reg request_meta = 0, request_sync = 0;
-    (* ASYNC_REG = "TRUE" *) reg acknowledge_meta = 0, acknowledge_sync = 0;
+    // Two receiving-clock registers let each control signal settle before use.
+    reg request_meta = 0, request_sync = 0;
+    reg acknowledge_meta = 0, acknowledge_sync = 0;
     reg response_seen = 0;
     reg [7:0] response_data = 0;
     reg response_collision = 0;
