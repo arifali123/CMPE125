@@ -13,9 +13,9 @@ The instructor requested eight-bit addresses, so each RAM has 256 locations.
 ## Design 2: Two-Clock Dual-Port RAM
 - Each port has its own clock, address, data input/output, and write enable.
 - Port A and Port B access the same storage array.
-- Explain the request/ready/valid interface for port B and its additional latency.
-- Both memory accesses execute on clk1 after synchronizing port B's captured request.
-- Explain A-priority write rejection and the returned collision2 flag.
+- Each port reads and writes on its own clock's rising edge.
+- Explain that a same-port write edge returns the previous byte.
+- Avoid same-address access while either port writes; conflicting access is undefined.
 - Testbench drives independent 10 ns and 14 ns clock periods, checks data written by each port can be read by the other.
 - Include source code and actual waveform screenshot.
 
